@@ -4,7 +4,7 @@ To create a new bridge you need to build a Bridge object. Bridge object require 
 **Note: port 80 requires elevated privileges on some OSes** 
 
 ```Java
-Bridge b = new Bridge(80);
+Bridge b = Bridge.createWithSelectNif(80);
 ```
 
 ## Create your **Callback** function 
@@ -41,7 +41,6 @@ Device a = b.addDevice("Custom name that you want", Main::hello, Type.ExtendedCo
 Device b = b.addDevice("Same ^", c, Type.WhiteSpectrum);                                 // Callback example
 ```
 `b.addDevice` method will return a Device object so if you need you can access this even outside the Callback.
-**Note: at the time of writing, thread synchronization is missing, so you should avoid this!**
 
 ## Starting the bridge
 That's all, now you just need to start everything by calling
@@ -69,13 +68,14 @@ public class Main(){
 
     public static void main(String[] args){
         // Your code here
+        Bridge b = null;
         try{
-            Bridge b = new Bridge(80);                                             // This create a new Bridge listening on port 80/TCP
+             b = Bridge.createWithSelectNif(80);                                   // This create a new Bridge listening on port 80/TCP
         }catch(IOException io){
             // Creating a new bridge may throw IOException, make sure to properly handle this!
             io.printStackTrace();
+            System.exit(-1);
         }
-
         Callback c = device -> System.out.println("Lambda! Hello world!");         // Lambda example
         Device d1 = b.addDevice("Method device", Main::hello, Type.ExtendedColor); // First device. Method reference callback
         Device d2 = b.addDevice("Lambda device", c, Type.ExtendedColor);           // Second device. Functional interface callback
