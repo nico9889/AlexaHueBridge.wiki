@@ -8,9 +8,7 @@ Bridge b = Bridge.createWithSelectNif(80);
 ```
 
 ## Create your **Callback** function 
-This function is invoked two times when the change state API is invoked:
-* before the state change
-* after the state change
+This function is invoked every time the state changes.
 
 The function **must** accept a **Device** as argument and return nothing. In this way, you can read/write your virtual device properties (access to this may changes in the near future) from the Callback.
 
@@ -34,7 +32,7 @@ Callback c = device -> {
 
 ## Create a new virtual device
 You are ready to create a virtual device, you need to make this through the Bridge object you built before to the bridge can manage stuff for you to make it work correctly. You can set a device name, your own Callback through method reference or passing the Callback directly and the device Type.
-You can create as many device as you want.
+You can create up to 256 virtual devices.
 
 ```Java
 Device a = b.addDevice("Custom name that you want", Main::hello, Type.ExtendedColor);    // Method reference example
